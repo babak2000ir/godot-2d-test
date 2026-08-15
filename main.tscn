@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://cc8jrmf77dtkl"]
+
+[ext_resource type="Script" uid="uid://q4ucnkuxt5ml" path="res://arrow.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://df4t8q2d1kwsw" path="res://hud_box.gd" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://dnpvekiw31gts" path="res://ball.gd" id="1_ig7tw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rd2qm"]
+size = Vector2(800, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hmgtm"]
+size = Vector2(800, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fs5yy"]
+size = Vector2(20, 600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qtwv7"]
+size = Vector2(20, 600)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rd2qm"]
+radius = 15.0
+
+[node name="Node2D" type="Node2D" unique_id=1153357713]
+
+[node name="Walls" type="Node2D" parent="." unique_id=1768460456]
+
+[node name="TopWall" type="StaticBody2D" parent="Walls" unique_id=299787574]
+position = Vector2(400, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall" unique_id=786170789]
+shape = SubResource("RectangleShape2D_rd2qm")
+
+[node name="BottomWall" type="StaticBody2D" parent="Walls" unique_id=1134009759]
+position = Vector2(400, 590)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall" unique_id=1621734152]
+shape = SubResource("RectangleShape2D_hmgtm")
+
+[node name="LeftWall" type="StaticBody2D" parent="Walls" unique_id=1821674063]
+position = Vector2(10, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall" unique_id=861775952]
+shape = SubResource("RectangleShape2D_fs5yy")
+
+[node name="RightWall" type="StaticBody2D" parent="Walls" unique_id=1087310038]
+position = Vector2(790, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall" unique_id=1680058829]
+shape = SubResource("RectangleShape2D_qtwv7")
+
+[node name="HUDBox" type="Panel" parent="." unique_id=1259351847]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 190.0
+offset_bottom = 80.0
+script = ExtResource("1_h2yge")
+
+[node name="SpeedLabel" type="Label" parent="HUDBox" unique_id=1244936980]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 50.0
+offset_bottom = 31.0
+
+[node name="DirectionLabel" type="Label" parent="HUDBox" unique_id=1814462693]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 32.0
+offset_right = 50.0
+offset_bottom = 55.0
+
+[node name="Arrow" type="Node2D" parent="HUDBox" unique_id=194709225]
+position = Vector2(150, 35)
+script = ExtResource("1_0xm2m")
+
+[node name="Ball" type="CharacterBody2D" parent="." unique_id=673937955]
+position = Vector2(400, 300)
+script = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=759941895]
+shape = SubResource("CircleShape2D_rd2qm")
